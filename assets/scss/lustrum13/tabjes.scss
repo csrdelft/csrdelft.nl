@@ -1,0 +1,102 @@
+$olive: #444f1b;
+$paper: #fff7e0;
+$brown: #451b03;
+
+.tabs {
+	background-color: $olive;
+}
+
+.tabs_viewport {
+	overflow: visible; // wel scrollen
+	overflow-x: clip;  // maar andere tabjes ernaast niet tonen
+}
+
+.tabs > input[type="radio"] {
+	/* Vastzetten op de pagina om jumps te voorkomen */
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 1px;
+	height: 1px;
+
+	opacity: 0;
+	pointer-events: none;
+}
+
+.tab-label-container {
+	background-color: $olive;
+	color: $paper;
+	position: sticky;
+	top: 0;
+	padding: 15px 0;
+	z-index: 15;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-inline: 450px; /*breedte van de main header knoppen links en rechts*/
+
+	@media (max-width: 1000px) {
+		/* Reset de sticky header instellingen op smalle schermen */
+		position: static;
+		z-index: auto;
+		margin-inline: 0;
+	}
+}
+
+.tab-label-container > label {
+	width: 100%;
+	text-align: center;
+}
+
+.tab-label-container > label:hover {
+	background-color: lighten($olive, 4);
+}
+
+#tab-nav-3:disabled ~ .tab-label-container label[for="tab-nav-3"] {
+	pointer-events: none;
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.tabs_track {
+	display: flex;
+	align-items: flex-start;
+	transition: transform 0.8s ease-in-out;
+}
+
+.tabs_tab {
+	flex: 0 0 100%;
+	min-width: 0;
+
+	// standaard collapsen als ie inactief is
+	max-height: 0;
+	overflow: hidden;
+	visibility: hidden;
+	transition:
+		max-height 0s ease-in 1.0s,
+		visibility 0s ease-in 1.0s;
+}
+
+// uitklappen als actief
+#tab-nav-1:checked ~ .tabs_viewport #lustrumweek1 {
+	max-height: 1000000px;
+	overflow: visible;
+	visibility: visible;
+	transition-delay: 0s;
+}
+#tab-nav-2:checked ~ .tabs_viewport #diesweken {
+	max-height: 1000000px;
+	overflow: visible;
+	visibility: visible;
+	transition-delay: 0s;
+}
+#tab-nav-3:checked ~ .tabs_viewport #lustrumweek2 {
+	max-height: 1000000px;
+	overflow: visible;
+	visibility: visible;
+	transition-delay: 0s;
+}
+
+#tab-nav-1:checked ~ .tabs_viewport .tabs_track {	transform: translateX(0%); }
+#tab-nav-2:checked ~ .tabs_viewport .tabs_track {	transform: translateX(-100%); }
+#tab-nav-3:checked ~ .tabs_viewport .tabs_track {	transform: translateX(-200%); }

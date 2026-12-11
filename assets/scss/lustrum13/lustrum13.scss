@@ -1,5 +1,6 @@
 @import "../_defaults";
 @import "../fonts";
+@import "tabjes";
 
 @import "~bootstrap/scss/bootstrap";
 
@@ -18,9 +19,16 @@
 	font-weight: 700;
 	font-display: swap;
 }
+
 $olive: #444f1b;
 $paper: #fff7e0;
 $brown: #451b03;
+$lucht: #caddeb;
+$umber: #3d1708;
+$zon: #e4dea4;
+
+
+/* Algemeen */
 * {
 	box-sizing: border-box;
 }
@@ -68,6 +76,7 @@ summary:focus-visible {
 	padding: 12px;
 	background: $paper;
 }
+
 .navigation {
 	position: sticky;
 	top: 0;
@@ -75,22 +84,26 @@ summary:focus-visible {
 	background: $olive;
 	color: $paper;
 	border-bottom: 1px solid rgba($paper, 0.3);
+
+	nav {
+		max-width: 1440px;
+		margin: auto;
+		padding: 15px 4%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 25px;
+
+		a {
+			text-decoration: none;
+
+			:hover {
+				text-decoration: underline;
+			}
+		}
+	}
 }
-nav {
-	max-width: 1440px;
-	margin: auto;
-	padding: 15px 4%;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 25px;
-}
-nav a {
-	text-decoration: none;
-}
-nav a:hover {
-	text-decoration: underline;
-}
+
 .wordmark {
 	font: 700 25px "Panorama Serif", serif;
 }
@@ -98,13 +111,11 @@ nav a:hover {
 	font: 15px "Panorama Sans", sans-serif;
 	margin-left: 8px;
 }
-nav > div {
-	display: flex;
-	gap: 32px;
-}
-.themaposter {
+
+main > .themaposter {
 	background: #94c7dd;
 }
+
 .themaposter > a:first-of-type {
 	display: block;
 }
@@ -115,6 +126,7 @@ nav > div {
 	max-height: calc(100svh - 118px);
 	object-fit: contain;
 }
+
 .poster-link {
 	display: flex;
 	justify-content: center;
@@ -128,35 +140,7 @@ nav > div {
 .poster-link:hover {
 	text-decoration: underline;
 }
-.nature {
-	padding: 65px 5% 80px;
-	max-width: 1550px;
-	margin: auto;
-}
-.section-heading {
-	text-align: center;
-	margin-bottom: 50px;
-	color: $olive;
-}
-.section-heading p {
-	margin: 5px;
-}
-.section-heading p:first-child {
-	font-family: Georgia, serif;
-	font-style: italic;
-	font-size: 24px;
-}
-h2 {
-	font: 700 clamp(40px, 5vw, 72px) / 1.1 "Panorama Serif", Georgia, serif;
-	margin: 10px 0;
-	text-align: center;
-}
-.programme-layout {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	align-items: start;
-	gap: clamp(35px, 5vw, 85px);
-}
+
 .trailer {
 	padding-bottom: 2rem;
 	background: #444f1b;
@@ -178,16 +162,64 @@ h2 {
 	height: 100%;
 	border: 0;
 }
-.nature-poster {
+
+footer {
+	background: $olive;
+	color: $paper;
+	padding: 26px 5%;
+	display: flex;
+	justify-content: space-between;
+	gap: 20px;
+	flex-wrap: wrap;
+	font-size: 15px;
+}
+footer a {
+	text-decoration: none;
+}
+
+
+/* Algemeen in tabjes */
+.weekposter {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-height: calc(100svh - 118px);
+	object-fit: contain;
 	margin: 0;
 	position: sticky;
 	top: 90px;
 }
-.nature-poster img {
-	display: block;
-	width: 100%;
-	height: auto;
+
+.tab-content {
+	padding: 65px 5% 80px;
+	max-width: 1550px;
+	margin: auto;
 }
+
+.section-heading {
+	text-align: center;
+	margin-bottom: 50px;
+}
+.section-heading p {
+	 margin: 5px;
+ }
+.section-heading p:first-child {
+	font-family: Georgia, serif;
+	font-style: italic;
+	font-size: 24px;
+}
+.tabs h2 {
+	font: 700 clamp(40px, 5vw, 72px) / 1.1 "Panorama Serif", Georgia, serif;
+	margin: 10px 0;
+	text-align: center;
+}
+.programme-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: start;
+	gap: clamp(35px, 5vw, 85px);
+}
+
 .programme h2 {
 	font-size: 43px;
 	margin: 0 0 25px;
@@ -201,12 +233,12 @@ h2 {
 	border-top: 1px solid rgba($olive, 0.35);
 	padding: 19px 0 22px;
 }
-h3 {
+.tabs h3 {
 	font: 700 26px/1.2 "Panorama Serif", Georgia, serif;
 	margin: 0 0 13px;
 	color: $olive;
 }
-h3 span {
+.tabs h3 span {
 	font: 17px "Panorama Sans", sans-serif;
 	margin-left: 10px;
 	white-space: nowrap;
@@ -222,7 +254,7 @@ h3 span {
 	font-size: 16px;
 	padding-top: 3px;
 }
-h4 {
+.tabs h4 {
 	font: inherit;
 	font-size: 21px;
 	margin: 0;
@@ -232,30 +264,13 @@ h4 {
 	font-size: 17px;
 	opacity: 0.8;
 }
-.print-link {
-	display: inline-block;
-	margin-top: 18px;
-}
-footer {
-	background: $olive;
-	color: $paper;
-	padding: 26px 5%;
-	display: flex;
-	justify-content: space-between;
-	gap: 20px;
-	flex-wrap: wrap;
-	font-size: 15px;
-}
-footer a {
-	text-decoration: none;
-}
+
 .programme-days details summary::-webkit-details-marker {
-	display: none;
-}
+	 display: none;
+ }
 .programme-days details > p {
 	padding-left: 3rem;
 }
-
 .programme-days details summary {
 	display: flex;
 	align-items: center;
@@ -263,13 +278,11 @@ footer a {
 	cursor: pointer;
 	list-style: none;
 }
-
 .programme-days .dropdown-icon {
 	margin-left: auto;
 	flex-shrink: 0;
 	transition: transform 0.25s ease;
 }
-
 .programme-days details[open] .dropdown-icon {
 	transform: rotate(180deg);
 }
@@ -286,7 +299,6 @@ footer a {
 	}
 	img.pasfoto {
 		height: 2.5rem;
-		-o-object-fit: cover;
 		object-fit: cover;
 		width: 2.5rem;
 	}
@@ -301,6 +313,81 @@ footer a {
 		--bs-table-bg: rgba(olive, 0.08);
 	}
 }
+
+
+/* Lustrumweek 1 */
+#lustrumweek1 {
+	background-color: $paper;
+}
+
+#lustrumweek1 .section-heading {
+	color: $olive;
+}
+
+/* Diesweken */
+#diesweken {
+	position: relative;
+	overflow: clip;
+}
+#diesweken::before {
+	content: "";
+	display: block;
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	margin-bottom: -100vh;
+	background: radial-gradient(
+			circle at left bottom,
+			#facc54 0%,
+			#f9de6a 10%,
+			$zon 20%,
+			$lucht 50%
+	);
+	pointer-events: none;
+}
+
+#diesweken > .tab-content {
+	position: relative;
+}
+
+#diesweken .section-heading {
+	color: $umber;
+}
+
+.etiquette {
+	position: relative;
+	z-index: 5;
+	color: $umber;
+	padding: 60px;
+	line-height: 1.6;
+
+	.col-md-4 {
+		backdrop-filter: blur(10px) saturate(80%);
+		flex: 1 1 30%;
+		padding: 20px;
+		border-radius: 12px;
+		box-shadow: 0 5px 8px rgba(0, 0, 0, 0.3);
+
+
+		h2.subkopje-etiquette {
+			font-size: 1.5rem;
+			margin-bottom: 15px;
+		}
+
+		h3 {
+			font-size: 1.2rem;
+			margin: 15px 0 10px;
+			font-weight: 600;
+		}
+
+		p {
+			font-size: 1rem;
+		}
+	}
+}
+
+
+/* Andere schermgroottes */
 @media (min-width: 1700px) {
 	.themaposter img {
 		max-height: 950px;
@@ -331,7 +418,7 @@ footer a {
 	.poster-link {
 		font-size: 16px;
 	}
-	.nature {
+	.tab-content {
 		padding-top: 38px;
 		padding-bottom: 45px;
 	}
@@ -341,7 +428,7 @@ footer a {
 	.programme-layout {
 		grid-template-columns: 1fr;
 	}
-	.nature-poster {
+	.weekposter {
 		position: static;
 		width: min(100%, 480px);
 		margin: auto;
