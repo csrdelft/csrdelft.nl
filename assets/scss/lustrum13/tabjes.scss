@@ -8,7 +8,7 @@ $brown: #451b03;
 
 .tabs_viewport {
 	overflow: visible; // wel scrollen
-	overflow-x: clip;  // maar andere tabjes ernaast niet tonen
+	overflow-x: clip; // maar andere tabjes ernaast niet tonen
 }
 
 .tabs > input[type="radio"] {
@@ -72,9 +72,7 @@ $brown: #451b03;
 	max-height: 0;
 	overflow: hidden;
 	visibility: hidden;
-	transition:
-		max-height 0s ease-in 1.0s,
-		visibility 0s ease-in 1.0s;
+	transition: max-height 0s ease-in 1s, visibility 0s ease-in 1s;
 }
 
 // uitklappen als actief
@@ -97,6 +95,12 @@ $brown: #451b03;
 	transition-delay: 0s;
 }
 
-#tab-nav-1:checked ~ .tabs_viewport .tabs_track {	transform: translateX(0%); }
-#tab-nav-2:checked ~ .tabs_viewport .tabs_track {	transform: translateX(-100%); }
-#tab-nav-3:checked ~ .tabs_viewport .tabs_track {	transform: translateX(-200%); }
+#tab-nav-1:checked ~ .tabs_viewport .tabs_track {
+	transform: translateX(0%);
+}
+#tab-nav-2:checked ~ .tabs_viewport .tabs_track {
+	transform: translateX(-100%);
+}
+#tab-nav-3:checked ~ .tabs_viewport .tabs_track {
+	transform: translateX(-200%);
+}

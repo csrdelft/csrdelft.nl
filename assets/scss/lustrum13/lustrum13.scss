@@ -27,7 +27,6 @@ $lucht: #caddeb;
 $umber: #3d1708;
 $zon: #e4dea4;
 
-
 /* Algemeen */
 * {
 	box-sizing: border-box;
@@ -177,7 +176,6 @@ footer a {
 	text-decoration: none;
 }
 
-
 /* Algemeen in tabjes */
 .weekposter {
 	display: block;
@@ -201,8 +199,8 @@ footer a {
 	margin-bottom: 50px;
 }
 .section-heading p {
-	 margin: 5px;
- }
+	margin: 5px;
+}
 .section-heading p:first-child {
 	font-family: Georgia, serif;
 	font-style: italic;
@@ -266,8 +264,8 @@ footer a {
 }
 
 .programme-days details summary::-webkit-details-marker {
-	 display: none;
- }
+	display: none;
+}
 .programme-days details > p {
 	padding-left: 3rem;
 }
@@ -314,7 +312,6 @@ footer a {
 	}
 }
 
-
 /* Lustrumweek 1 */
 #lustrumweek1 {
 	background-color: $paper;
@@ -337,11 +334,11 @@ footer a {
 	height: 100vh;
 	margin-bottom: -100vh;
 	background: radial-gradient(
-			circle at left bottom,
-			#facc54 0%,
-			#f9de6a 10%,
-			$zon 20%,
-			$lucht 50%
+		circle at left bottom,
+		#facc54 0%,
+		#f9de6a 10%,
+		$zon 20%,
+		$lucht 50%
 	);
 	pointer-events: none;
 }
@@ -368,7 +365,6 @@ footer a {
 		border-radius: 12px;
 		box-shadow: 0 5px 8px rgba(0, 0, 0, 0.3);
 
-
 		h2.subkopje-etiquette {
 			font-size: 1.5rem;
 			margin-bottom: 15px;
@@ -385,7 +381,6 @@ footer a {
 		}
 	}
 }
-
 
 /* Andere schermgroottes */
 @media (min-width: 1700px) {
