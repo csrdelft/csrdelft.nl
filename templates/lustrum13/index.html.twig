@@ -39,18 +39,41 @@
 			</a>
 		</div>
 
-		<section class="trailer" aria-labelledby="trailer-title">
-			<div class="trailer-video">
-				<iframe
-					src="https://www.youtube-nocookie.com/embed/hwJ7EL2VVrs"
-					title="Panorama XIII — Lustrum C.S.R. Delft"
-					loading="lazy"
-					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-					referrerpolicy="strict-origin-when-cross-origin"
-					allowfullscreen
-				></iframe>
+		<div class="filmpjes-carousel">
+			<input type="radio" name="filmpjes-carousel" id="filmpje-p">
+			<input type="radio" name="filmpjes-carousel" id="filmpje-m" checked>
+
+			<div class="track">
+				<div class="filmpje">
+					<div class="trailer-video">
+						<iframe
+							src="https://www.youtube-nocookie.com/embed/hwJ7EL2VVrs"
+							title="Panorama XIII — Lustrum C.S.R. Delft"
+							loading="lazy"
+							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+							referrerpolicy="strict-origin-when-cross-origin"
+							allowfullscreen
+						></iframe>
+					</div>
+
+					<label for="filmpje-m" class="arrow arrow--next">&#8250;</label>
+				</div>
+
+				<div class="filmpje">
+					<div class="trailer-video">
+						<iframe
+							src="https://www.youtube-nocookie.com/embed/Nqrlbdq4uQ4"
+							title="C.S.R. Delft - Dies 2027 themapresentatie"
+							loading="lazy"
+							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+							referrerpolicy="strict-origin-when-cross-origin"
+							allowfullscreen
+						></iframe>
+					</div>
+					<label for="filmpje-p" class="arrow arrow--prev">&#8249;</label>
+				</div>
 			</div>
-		</section>
+		</div>
 
 		<div class="tabs">
 			<input type="radio" name="tabs" id="tab-nav-1">
