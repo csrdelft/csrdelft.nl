@@ -140,6 +140,86 @@ main > .themaposter {
 	text-decoration: underline;
 }
 
+$filmpjes: p, m;
+.filmpjes-carousel {
+	position: relative;
+	width: 100%;
+	height: 650px;
+	align-items: center;
+	overflow: hidden;
+
+	> input[type="radio"] {
+		// verbergen, maar wel met pijltjestoetsen bereikbaar houden
+		position: absolute;
+		opacity: 0;
+		pointer-events: none;
+		top: 50%;
+		left: 50%;
+		width: 1px;
+		height: 1px;
+		margin: 0;
+		padding: 0;
+	}
+
+	.track {
+		display: flex;
+		height: 100%;
+		transition: transform 0.4s ease;
+	}
+
+	.filmpje {
+		position: relative;
+		flex: 0 0 100%;
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	.arrow {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 50%;
+		background: rgba(0, 0, 0, 0.45);
+		color: #fff;
+		font-size: 1.75rem;
+		line-height: 1;
+		cursor: pointer;
+		user-select: none;
+		transition: background 0.2s;
+
+		&:hover { background: rgba(0, 0, 0, 0.7); }
+
+		&--prev { left: 0.75rem; }
+		&--next { right: 0.75rem; }
+	}
+
+	@each $s in $filmpjes {
+		$i: index($filmpjes, $s) - 1;
+
+		#filmpje-#{$s}:checked ~ .track {
+			transform: translateX(-100% * $i);
+		}
+
+		#filmpje-#{$s}:focus-visible ~ .track .filmpje:nth-child(#{$i + 1}) .arrow {
+			outline: 2px solid #fff;
+			outline-offset: 2px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.track { transition: none; }
+	}
+}
+
 .trailer {
 	padding-bottom: 2rem;
 	background: #444f1b;
