@@ -196,10 +196,16 @@ $filmpjes: p, m;
 		user-select: none;
 		transition: background 0.2s;
 
-		&:hover { background: rgba(0, 0, 0, 0.7); }
+		&:hover {
+			background: rgba(0, 0, 0, 0.7);
+		}
 
-		&--prev { left: 0.75rem; }
-		&--next { right: 0.75rem; }
+		&--prev {
+			left: 0.75rem;
+		}
+		&--next {
+			right: 0.75rem;
+		}
 	}
 
 	@each $s in $filmpjes {
@@ -216,7 +222,9 @@ $filmpjes: p, m;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.track { transition: none; }
+		.track {
+			transition: none;
+		}
 	}
 }
 
