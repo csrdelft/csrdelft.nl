@@ -189,7 +189,7 @@ class ForumDelenService
 
 		// laad posts bij draden
 		foreach ($gevonden_draden as $draad) {
-			if (property_exists($draad, 'score')) {
+			if ($draad->score !== null) {
 				// gevonden op draad titel
 				$draad->score = (float) 50;
 			} else {

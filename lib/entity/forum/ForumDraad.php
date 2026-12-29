@@ -191,6 +191,11 @@ class ForumDraad
 	 */
 	#[ORM\OneToMany(targetEntity: \ForumDraadMelding::class, mappedBy: 'draad')]
 	private $meldingen;
+	/**
+	 * Relevantiescore bij zoeken (niet opgeslagen in database)
+	 * @var float|null
+	 */
+	public ?float $score = null;
 
 	public function __construct()
 	{

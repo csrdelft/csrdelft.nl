@@ -102,6 +102,11 @@ class ForumPost
 	#[ORM\ManyToOne(targetEntity: \ForumDraad::class)]
 	#[ORM\JoinColumn(name: 'draad_id', referencedColumnName: 'draad_id')]
 	public $draad;
+	/**
+	 * Relevantiescore bij zoeken (niet opgeslagen in database)
+	 * @var float|null
+	 */
+	public ?float $score = null;
 
 	public function magCiteren()
 	{
